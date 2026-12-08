@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse fictional stationery and try a shopping cart with a demo checkout.">
+    <title>Little Margin | Stationery Shop Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Little Margin</span>
+        <a class="cart-link" href="#cart-title">
+          <span class="bag-icon" aria-hidden="true"></span> Cart <span class="count-chip" id="nav-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Stationery shop demo</p>
+          <h1 id="page-title">Good things for your desk.</h1>
+          <p>Paper, pens, and small desk essentials for getting ideas down.</p>
+          <a class="primary-button" href="#catalogue">Browse stationery</a>
+        </div>
+        <img class="hero-photo" src="desk-editorial.png" alt="Notebook, gel pens, sticky notes and washi tape arranged on a lilac desk" fetchpriority="high">
+      </section>
+
+      <div class="shop">
+        <section id="catalogue" aria-labelledby="catalogue-title">
+          <div class="section-heading">
+            <h2 id="catalogue-title">Shop stationery</h2>
+            <span id="product-count"></span>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Product category"></div>
+          <div class="product-grid" id="product-grid"></div>
+          <noscript><p>Enable JavaScript to browse products and use the cart.</p></noscript>
+        </section>
+
+        <aside class="cart-panel" id="cart" aria-labelledby="cart-title">
+          <div class="section-heading">
+            <h2 id="cart-title" tabindex="-1">Your cart</h2>
+            <span class="cart-count" id="cart-count">0 items</span>
+          </div>
+          <div id="empty-cart" class="empty-cart">
+            <span class="bag-icon" aria-hidden="true"></span>
+            <p>Your cart is empty.</p>
+            <a href="#catalogue">Browse the catalogue</a>
+          </div>
+          <table id="cart-table" hidden>
+            <caption class="sr-only">Items in your cart</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="cart-rows"></tbody>
+          </table>
+          <dl class="totals">
+            <div><dt>Subtotal</dt><dd id="subtotal">₹0</dd></div>
+            <div><dt>Delivery</dt><dd id="delivery">₹0</dd></div>
+            <div class="grand-total"><dt>Total</dt><dd id="total">₹0</dd></div>
+          </dl>
+          <button class="primary-button checkout-button" id="checkout-button" type="button" disabled>Preview checkout</button>
+          <p class="delivery-note">Free delivery on orders of ₹750 or more.</p>
+          <p id="storage-note" class="delivery-note" hidden>Browser storage is unavailable. This cart will reset when you leave the page.</p>
+        </aside>
+      </div>
+
+      <p class="sr-only" id="shop-status" role="status" aria-atomic="true"></p>
+      <footer class="footer"><strong>Little Margin</strong><span>Fictional products and sample prices in INR.</span></footer>
+    </main>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title" aria-describedby="checkout-note">
+      <p class="eyebrow">Demo checkout</p>
+      <h2 id="checkout-title">Order preview</h2>
+      <p id="checkout-note">This is a demonstration. No payment is collected.</p>
+      <ul id="preview-items" class="preview-items"></ul>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="preview-subtotal"></dd></div>
+        <div><dt>Delivery</dt><dd id="preview-delivery"></dd></div>
+        <div class="grand-total"><dt>Total</dt><dd id="preview-total"></dd></div>
+      </dl>
+      <form method="dialog"><button class="primary-button checkout-button" type="submit" autofocus>Back to cart</button></form>
+    </dialog>
+  </body>
+</html>
